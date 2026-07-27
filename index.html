@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>Weather App</h2>
+  <div class="search">
+    <input id="city" placeholder="Search city">
+    <button onclick="getWeather()">Search</button>
+  </div>
+</nav>
+
+<h1 id="title">Weather for City</h1>
+
+<div class="cards">
+  <div class="card">
+    <h3>Temperature</h3>
+    <h1 id="temp">--</h1>
+    <p>Feels Like: <span id="feels">--</span>°C</p>
+    <p>Min: <span id="min">--</span>°C | Max: <span id="max">--</span>°C</p>
+  </div>
+
+  <div class="card">
+    <h3>Humidity Info</h3>
+    <h1><span id="humidity">--</span>%</h1>
+    <p>Condition: <span id="desc">--</span></p>
+  </div>
+
+  <div class="card">
+    <h3>Wind Info</h3>
+    <h1><span id="wind">--</span> km/hr</h1>
+    <p>Wind Degree: <span id="degree">--</span>°</p>
+  </div>
+</div>
+
+<h2 class="table-title">Weather of other common places</h2>
+
+<table>
+  <tr>
+    <th>City</th>
+    <th>Temp (°C)</th>
+    <th>Humidity (%)</th>
+    <th>Wind (km/hr)</th>
+  </tr>
+  <tr><td>Mumbai</td><td id="mumbai"></td><td id="mumbai-h"></td><td id="mumbai-w"></td></tr>
+  <tr><td>Delhi</td><td id="delhi"></td><td id="delhi-h"></td><td id="delhi-w"></td></tr>
+  <tr><td>Kolkata</td><td id="kolkata"></td><td id="kolkata-h"></td><td id="kolkata-w"></td></tr>
+  <tr><td>Chennai</td><td id="chennai"></td><td id="chennai-h"></td><td id="chennai-w"></td></tr>
+</table>
+
+<script src="script.js"></script>
+</body>
+</html>
