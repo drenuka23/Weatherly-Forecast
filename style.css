@@ -16,11 +16,17 @@ body {
     font-family: Arial, sans-serif;
 
     background:
+
         linear-gradient(
+
             135deg,
+
             #dbeafe,
+
             #eef2ff,
+
             #f0fdf4
+
         );
 
     color: #1e293b;
@@ -41,11 +47,17 @@ header {
     padding: 20px 8%;
 
     background:
+
         rgba(
+
             255,
+
             255,
+
             255,
+
             0.7
+
         );
 
     backdrop-filter: blur(15px);
@@ -199,22 +211,35 @@ main {
     border-radius: 25px;
 
     background:
+
         rgba(
+
             255,
+
             255,
+
             255,
+
             0.65
+
         );
 
     backdrop-filter: blur(20px);
 
     box-shadow:
+
         0 15px 40px
+
         rgba(
+
             0,
+
             0,
+
             0,
+
             0.1
+
         );
 
 }
@@ -269,11 +294,15 @@ main {
 }
 
 
-.weather-icon {
+/* MAIN WEATHER ICON */
 
-    font-size: 100px;
+.main-weather-icon {
 
-    color: #f59e0b;
+    width: 150px;
+
+    height: 150px;
+
+    object-fit: contain;
 
 }
 
@@ -285,9 +314,13 @@ main {
     display: grid;
 
     grid-template-columns:
+
         repeat(
+
             3,
+
             1fr
+
         );
 
     gap: 15px;
@@ -306,11 +339,17 @@ main {
     padding: 18px;
 
     background:
+
         rgba(
+
             255,
+
             255,
+
             255,
+
             0.75
+
         );
 
     border-radius: 15px;
@@ -349,7 +388,7 @@ main {
 }
 
 
-/* SUN */
+/* SUN INFO */
 
 .sun-info {
 
@@ -384,7 +423,7 @@ main {
 }
 
 
-/* SECTION */
+/* SECTION TITLE */
 
 .section-title {
 
@@ -397,16 +436,20 @@ main {
 }
 
 
-/* CITIES */
+/* CITY GRID */
 
 .city-grid {
 
     display: grid;
 
     grid-template-columns:
+
         repeat(
+
             4,
+
             1fr
+
         );
 
     gap: 20px;
@@ -423,22 +466,35 @@ main {
     text-align: center;
 
     background:
+
         rgba(
+
             255,
+
             255,
+
             255,
+
             0.7
+
         );
 
     border-radius: 20px;
 
     box-shadow:
+
         0 10px 25px
+
         rgba(
+
             0,
+
             0,
+
             0,
+
             0.08
+
         );
 
     transition: 0.3s;
@@ -449,9 +505,27 @@ main {
 .city-card:hover {
 
     transform:
+
         translateY(
+
             -8px
+
         );
+
+}
+
+
+/* CITY WEATHER ICON */
+
+.city-weather-icon {
+
+    width: 90px;
+
+    height: 90px;
+
+    object-fit: contain;
+
+    margin: 10px;
 
 }
 
@@ -461,17 +535,6 @@ main {
     color: #2563eb;
 
     font-size: 21px;
-
-}
-
-
-.city-icon {
-
-    margin: 15px;
-
-    font-size: 50px;
-
-    color: #f59e0b;
 
 }
 
@@ -529,11 +592,17 @@ footer {
     padding: 25px;
 
     background:
+
         rgba(
+
             255,
+
             255,
+
             255,
+
             0.6
+
         );
 
     color: #64748b;
@@ -544,6 +613,7 @@ footer {
 /* TABLET */
 
 @media (max-width: 900px) {
+
 
     .hero {
 
@@ -559,12 +629,17 @@ footer {
     .city-grid {
 
         grid-template-columns:
+
             repeat(
+
                 2,
+
                 1fr
+
             );
 
     }
+
 
 }
 
@@ -572,6 +647,7 @@ footer {
 /* MOBILE */
 
 @media (max-width: 600px) {
+
 
     header {
 
@@ -606,6 +682,7 @@ footer {
     .details {
 
         grid-template-columns:
+
             1fr;
 
     }
@@ -614,7 +691,15 @@ footer {
     .city-grid {
 
         grid-template-columns:
+
             1fr;
+
+    }
+
+
+    .weather-main {
+
+        gap: 10px;
 
     }
 
@@ -622,6 +707,15 @@ footer {
     .weather-main h1 {
 
         font-size: 50px;
+
+    }
+
+
+    .main-weather-icon {
+
+        width: 110px;
+
+        height: 110px;
 
     }
 

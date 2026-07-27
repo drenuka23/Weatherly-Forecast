@@ -2,25 +2,37 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
     <title>Weatherly Forecast</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+        href="style.css">
 
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 </head>
+
 
 <body>
 
     <header>
 
         <div class="logo">
+
             <i class="fa-solid fa-cloud-sun"></i>
-            <span>Weatherly Forecast</span>
+
+            <span>
+                Weatherly Forecast
+            </span>
+
         </div>
+
 
         <div id="date"></div>
 
@@ -29,11 +41,18 @@
 
     <main>
 
+
+        <!-- HERO SECTION -->
+
         <section class="hero">
+
 
             <div class="hero-content">
 
-                <h1>Weatherly Forecast</h1>
+                <h1>
+                    Weatherly Forecast
+                </h1>
+
 
                 <p>
                     Get real-time weather information for any city.
@@ -44,13 +63,23 @@
 
             <div class="search-box">
 
+
                 <input
+
                     type="text"
+
                     id="city"
+
                     placeholder="Enter city name"
+
                 >
 
-                <button onclick="getWeather()">
+
+                <button
+
+                    onclick="getWeather()"
+
+                >
 
                     <i class="fa-solid fa-magnifying-glass"></i>
 
@@ -58,196 +87,316 @@
 
                 </button>
 
+
             </div>
+
 
         </section>
 
 
+        <!-- STATUS -->
+
         <p id="loading">
+
             Loading weather data...
+
         </p>
 
 
         <p id="error"></p>
 
 
+        <!-- CURRENT WEATHER -->
+
         <section class="weather-container">
+
 
             <div class="location">
 
+
                 <i class="fa-solid fa-location-dot"></i>
 
+
                 <span id="title">
+
                     Search for a city
+
                 </span>
+
 
             </div>
 
 
             <div class="weather-main">
 
+
                 <div>
 
+
                     <h1 id="temp">
+
                         --°C
+
                     </h1>
 
+
                     <p id="desc">
+
                         Weather condition
+
                     </p>
 
-                </div>
-
-
-                <div class="weather-icon">
-
-                    <i class="fa-solid fa-cloud-sun"></i>
 
                 </div>
+
+
+                <!-- DYNAMIC ICON -->
+
+                <img
+
+                    id="weatherIcon"
+
+                    class="main-weather-icon"
+
+                    src=""
+
+                    alt="Weather condition icon"
+
+                >
+
 
             </div>
 
+
+            <!-- DETAILS -->
 
             <div class="details">
 
+
                 <div class="detail">
+
 
                     <i class="fa-solid fa-temperature-half"></i>
 
+
                     <div>
 
-                        <span>Feels Like</span>
+
+                        <span>
+                            Feels Like
+                        </span>
+
 
                         <strong id="feels">
+
                             --°C
+
                         </strong>
 
+
                     </div>
+
 
                 </div>
 
 
                 <div class="detail">
+
 
                     <i class="fa-solid fa-droplet"></i>
 
+
                     <div>
 
-                        <span>Humidity</span>
+
+                        <span>
+                            Humidity
+                        </span>
+
 
                         <strong id="humidity">
+
                             --%
+
                         </strong>
 
+
                     </div>
+
 
                 </div>
 
 
                 <div class="detail">
+
 
                     <i class="fa-solid fa-wind"></i>
 
+
                     <div>
 
-                        <span>Wind Speed</span>
+
+                        <span>
+                            Wind Speed
+                        </span>
+
 
                         <strong id="wind">
+
                             -- km/h
+
                         </strong>
 
+
                     </div>
+
 
                 </div>
 
 
                 <div class="detail">
+
 
                     <i class="fa-solid fa-gauge"></i>
 
+
                     <div>
 
-                        <span>Pressure</span>
+
+                        <span>
+                            Pressure
+                        </span>
+
 
                         <strong id="pressure">
+
                             -- hPa
+
                         </strong>
 
+
                     </div>
+
 
                 </div>
 
 
                 <div class="detail">
+
 
                     <i class="fa-solid fa-eye"></i>
 
+
                     <div>
 
-                        <span>Visibility</span>
+
+                        <span>
+                            Visibility
+                        </span>
+
 
                         <strong id="visibility">
+
                             -- km
+
                         </strong>
 
+
                     </div>
+
 
                 </div>
 
 
                 <div class="detail">
 
+
                     <i class="fa-solid fa-compass"></i>
+
 
                     <div>
 
-                        <span>Wind Direction</span>
+
+                        <span>
+                            Wind Direction
+                        </span>
+
 
                         <strong id="degree">
+
                             --°
+
                         </strong>
+
 
                     </div>
 
+
                 </div>
+
 
             </div>
 
+
+            <!-- SUNRISE AND SUNSET -->
 
             <div class="sun-info">
 
+
                 <div>
+
 
                     <i class="fa-solid fa-sun"></i>
 
-                    <span>Sunrise</span>
+
+                    <span>
+                        Sunrise
+                    </span>
+
 
                     <strong id="sunrise">
+
                         --
+
                     </strong>
+
 
                 </div>
 
 
                 <div>
 
+
                     <i class="fa-solid fa-moon"></i>
 
-                    <span>Sunset</span>
+
+                    <span>
+                        Sunset
+                    </span>
+
 
                     <strong id="sunset">
+
                         --
+
                     </strong>
+
 
                 </div>
 
+
             </div>
+
 
         </section>
 
 
+        <!-- MAJOR CITIES -->
+
         <h2 class="section-title">
+
             Weather Around Major Cities
+
         </h2>
 
 
@@ -256,117 +405,289 @@
 
             <div class="city-card">
 
-                <h3>Mumbai</h3>
 
-                <div class="city-icon">
-                    <i class="fa-solid fa-cloud"></i>
-                </div>
+                <h3>
+                    Mumbai
+                </h3>
+
+
+                <img
+
+                    id="mumbai-icon"
+
+                    class="city-weather-icon"
+
+                    alt="Mumbai weather icon"
+
+                >
+
 
                 <h2>
-                    <span id="mumbai">--</span>°C
+
+
+                    <span id="mumbai">
+
+                        --
+
+                    </span>
+
+                    °C
+
+
                 </h2>
 
-                <p>
-                    Humidity:
-                    <span id="mumbai-h">--</span>%
-                </p>
 
                 <p>
-                    Wind:
-                    <span id="mumbai-w">--</span> km/h
+
+                    Humidity:
+
+                    <span id="mumbai-h">
+
+                        --
+
+                    </span>
+
+                    %
+
                 </p>
+
+
+                <p>
+
+                    Wind:
+
+                    <span id="mumbai-w">
+
+                        --
+
+                    </span>
+
+                    km/h
+
+                </p>
+
 
             </div>
 
 
             <div class="city-card">
 
-                <h3>Delhi</h3>
 
-                <div class="city-icon">
-                    <i class="fa-solid fa-sun"></i>
-                </div>
+                <h3>
+                    Delhi
+                </h3>
+
+
+                <img
+
+                    id="delhi-icon"
+
+                    class="city-weather-icon"
+
+                    alt="Delhi weather icon"
+
+                >
+
 
                 <h2>
-                    <span id="delhi">--</span>°C
+
+
+                    <span id="delhi">
+
+                        --
+
+                    </span>
+
+                    °C
+
+
                 </h2>
 
-                <p>
-                    Humidity:
-                    <span id="delhi-h">--</span>%
-                </p>
 
                 <p>
-                    Wind:
-                    <span id="delhi-w">--</span> km/h
+
+                    Humidity:
+
+                    <span id="delhi-h">
+
+                        --
+
+                    </span>
+
+                    %
+
                 </p>
+
+
+                <p>
+
+                    Wind:
+
+                    <span id="delhi-w">
+
+                        --
+
+                    </span>
+
+                    km/h
+
+                </p>
+
 
             </div>
 
 
             <div class="city-card">
 
-                <h3>Kolkata</h3>
 
-                <div class="city-icon">
-                    <i class="fa-solid fa-cloud-sun"></i>
-                </div>
+                <h3>
+                    Kolkata
+                </h3>
+
+
+                <img
+
+                    id="kolkata-icon"
+
+                    class="city-weather-icon"
+
+                    alt="Kolkata weather icon"
+
+                >
+
 
                 <h2>
-                    <span id="kolkata">--</span>°C
+
+
+                    <span id="kolkata">
+
+                        --
+
+                    </span>
+
+                    °C
+
+
                 </h2>
 
-                <p>
-                    Humidity:
-                    <span id="kolkata-h">--</span>%
-                </p>
 
                 <p>
-                    Wind:
-                    <span id="kolkata-w">--</span> km/h
+
+                    Humidity:
+
+                    <span id="kolkata-h">
+
+                        --
+
+                    </span>
+
+                    %
+
                 </p>
+
+
+                <p>
+
+                    Wind:
+
+                    <span id="kolkata-w">
+
+                        --
+
+                    </span>
+
+                    km/h
+
+                </p>
+
 
             </div>
 
 
             <div class="city-card">
 
-                <h3>Chennai</h3>
 
-                <div class="city-icon">
-                    <i class="fa-solid fa-cloud-rain"></i>
-                </div>
+                <h3>
+                    Chennai
+                </h3>
+
+
+                <img
+
+                    id="chennai-icon"
+
+                    class="city-weather-icon"
+
+                    alt="Chennai weather icon"
+
+                >
+
 
                 <h2>
-                    <span id="chennai">--</span>°C
+
+
+                    <span id="chennai">
+
+                        --
+
+                    </span>
+
+                    °C
+
+
                 </h2>
 
-                <p>
-                    Humidity:
-                    <span id="chennai-h">--</span>%
-                </p>
 
                 <p>
-                    Wind:
-                    <span id="chennai-w">--</span> km/h
+
+                    Humidity:
+
+                    <span id="chennai-h">
+
+                        --
+
+                    </span>
+
+                    %
+
                 </p>
+
+
+                <p>
+
+                    Wind:
+
+                    <span id="chennai-w">
+
+                        --
+
+                    </span>
+
+                    km/h
+
+                </p>
+
 
             </div>
 
 
         </section>
 
+
     </main>
 
 
     <footer>
 
+
         © 2026 Weatherly Forecast
+
 
     </footer>
 
 
     <script src="script.js"></script>
+
 
 </body>
 
