@@ -1,694 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-    <title>Weatherly Forecast</title>
-
-    <link rel="stylesheet"
-        href="style.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weatherly Forecast</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
+<body data-theme="light">
+  <div class="background-effects" id="backgroundEffects"></div>
 
-
-<body>
-
-    <header>
-
-        <div class="logo">
-
-            <i class="fa-solid fa-cloud-sun"></i>
-
-            <span>
-                Weatherly Forecast
-            </span>
-
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <i class="fa-solid fa-cloud-sun"></i>
+        <div>
+          <h1>Weatherly Forecast</h1>
+          <p id="liveDate">Loading date...</p>
         </div>
+      </div>
 
-
-        <div id="date"></div>
-
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="icon-btn" id="unitToggle" aria-label="Toggle temperature unit">°C</button>
+        <button class="icon-btn" id="refreshBtn" aria-label="Refresh weather">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+        <button class="icon-btn" id="shareBtn" aria-label="Share weather">
+          <i class="fa-solid fa-share-nodes"></i>
+        </button>
+      </div>
     </header>
 
-
     <main>
+      <section class="hero">
+        <div class="search-panel">
+          <div class="search-box">
+            <input id="cityInput" type="text" placeholder="Search any city" />
+            <button id="searchBtn">Search</button>
+          </div>
+          <div class="autocomplete" id="autocompleteList"></div>
+          <div class="chips">
+            <button class="chip" data-city="London">London</button>
+            <button class="chip" data-city="New York">New York</button>
+            <button class="chip" data-city="Tokyo">Tokyo</button>
+            <button class="chip" data-city="Sydney">Sydney</button>
+          </div>
+        </div>
 
+        <div class="hero-side">
+          <p id="statusMessage">Loading weather data...</p>
+          <button class="secondary-btn" id="locationBtn">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            Detect my location
+          </button>
+          <p class="clock" id="liveTime">--:--:--</p>
+        </div>
+      </section>
 
-        <!-- HERO SECTION -->
-
-        <section class="hero">
-
-
-            <div class="hero-content">
-
-                <h1>
-                    Weatherly Forecast
-                </h1>
-
-
-                <p>
-                    Get real-time weather information for any city.
-                </p>
-
+      <section class="weather-card">
+        <div class="weather-main">
+          <div class="weather-summary">
+            <p class="eyebrow">Now</p>
+            <h2 id="locationName">City</h2>
+            <p id="lastUpdated">Updated just now</p>
+            <div class="temp-block">
+              <img id="weatherIcon" src="" alt="Weather icon" />
+              <div>
+                <h1 id="temperature">--°C</h1>
+                <p id="description">Clear skies</p>
+                <p id="feelsLike">Feels like --</p>
+              </div>
             </div>
+          </div>
 
-
-            <div class="search-box">
-
-
-                <input
-
-                    type="text"
-
-                    id="city"
-
-                    placeholder="Enter city name"
-
-                >
-
-
-                <button
-
-                    onclick="getWeather()"
-
-                >
-
-                    <i class="fa-solid fa-magnifying-glass"></i>
-
-                    Search
-
-                </button>
-
-
+          <div class="weather-side-grid">
+            <div class="side-card">
+              <h3>Sunrise & Sunset</h3>
+              <div class="sun-row">
+                <span><i class="fa-solid fa-sun"></i> <strong id="sunrise">--</strong></span>
+                <span><i class="fa-solid fa-moon"></i> <strong id="sunset">--</strong></span>
+              </div>
             </div>
-
-
-        </section>
-
-
-        <!-- STATUS -->
-
-        <p id="loading">
-
-            Loading weather data...
-
-        </p>
-
-
-        <p id="error"></p>
-
-
-        <!-- CURRENT WEATHER -->
-
-        <section class="weather-container">
-
-
-            <div class="location">
-
-
-                <i class="fa-solid fa-location-dot"></i>
-
-
-                <span id="title">
-
-                    Search for a city
-
-                </span>
-
-
+            <div class="side-card">
+              <h3>Air Quality</h3>
+              <p id="aqi">AQI --</p>
+              <p id="aqiLabel">Loading...</p>
             </div>
+          </div>
+        </div>
 
+        <div class="stats-grid">
+          <div class="stat-card">
+            <i class="fa-solid fa-droplet"></i>
+            <span>Humidity</span>
+            <strong id="humidity">--</strong>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-wind"></i>
+            <span>Wind</span>
+            <strong id="wind">--</strong>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-temperature-half"></i>
+            <span>Pressure</span>
+            <strong id="pressure">--</strong>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-eye"></i>
+            <span>Visibility</span>
+            <strong id="visibility">--</strong>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-sun"></i>
+            <span>UV Index</span>
+            <strong id="uvIndex">--</strong>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-cloud"></i>
+            <span>Cloud Cover</span>
+            <strong id="cloudiness">--</strong>
+          </div>
+        </div>
+      </section>
 
-            <div class="weather-main">
+      <section class="panel">
+        <div class="section-heading">
+          <h3>Hourly forecast</h3>
+          <div class="segment-btns">
+            <button class="segment active" data-chart="temp">Temp</button>
+            <button class="segment" data-chart="humidity">Humidity</button>
+            <button class="segment" data-chart="wind">Wind</button>
+            <button class="segment" data-chart="rain">Rain</button>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <svg id="chartSvg" viewBox="0 0 560 220" role="img" aria-label="Weather chart"></svg>
+        </div>
+        <div class="hourly-forecast" id="hourlyForecast"></div>
+      </section>
 
+      <section class="panel">
+        <div class="section-heading">
+          <h3>7-day outlook</h3>
+        </div>
+        <div class="forecast-grid" id="forecastGrid"></div>
+      </section>
 
-                <div>
-
-
-                    <h1 id="temp">
-
-                        --°C
-
-                    </h1>
-
-
-                    <p id="desc">
-
-                        Weather condition
-
-                    </p>
-
-
-                </div>
-
-
-                <!-- DYNAMIC ICON -->
-
-                <img
-
-                    id="weatherIcon"
-
-                    class="main-weather-icon"
-
-                    src=""
-
-                    alt="Weather condition icon"
-
-                >
-
-
+      <section class="dashboard-grid">
+        <div class="panel">
+          <div class="section-heading">
+            <h3>Weather insights</h3>
+          </div>
+          <div class="insight-list">
+            <div class="insight-item">
+              <span>Rain probability</span>
+              <strong id="rainChance">--</strong>
             </div>
-
-
-            <!-- DETAILS -->
-
-            <div class="details">
-
-
-                <div class="detail">
-
-
-                    <i class="fa-solid fa-temperature-half"></i>
-
-
-                    <div>
-
-
-                        <span>
-                            Feels Like
-                        </span>
-
-
-                        <strong id="feels">
-
-                            --°C
-
-                        </strong>
-
-
-                    </div>
-
-
-                </div>
-
-
-                <div class="detail">
-
-
-                    <i class="fa-solid fa-droplet"></i>
-
-
-                    <div>
-
-
-                        <span>
-                            Humidity
-                        </span>
-
-
-                        <strong id="humidity">
-
-                            --%
-
-                        </strong>
-
-
-                    </div>
-
-
-                </div>
-
-
-                <div class="detail">
-
-
-                    <i class="fa-solid fa-wind"></i>
-
-
-                    <div>
-
-
-                        <span>
-                            Wind Speed
-                        </span>
-
-
-                        <strong id="wind">
-
-                            -- km/h
-
-                        </strong>
-
-
-                    </div>
-
-
-                </div>
-
-
-                <div class="detail">
-
-
-                    <i class="fa-solid fa-gauge"></i>
-
-
-                    <div>
-
-
-                        <span>
-                            Pressure
-                        </span>
-
-
-                        <strong id="pressure">
-
-                            -- hPa
-
-                        </strong>
-
-
-                    </div>
-
-
-                </div>
-
-
-                <div class="detail">
-
-
-                    <i class="fa-solid fa-eye"></i>
-
-
-                    <div>
-
-
-                        <span>
-                            Visibility
-                        </span>
-
-
-                        <strong id="visibility">
-
-                            -- km
-
-                        </strong>
-
-
-                    </div>
-
-
-                </div>
-
-
-                <div class="detail">
-
-
-                    <i class="fa-solid fa-compass"></i>
-
-
-                    <div>
-
-
-                        <span>
-                            Wind Direction
-                        </span>
-
-
-                        <strong id="degree">
-
-                            --°
-
-                        </strong>
-
-
-                    </div>
-
-
-                </div>
-
-
+            <div class="insight-item">
+              <span>Moon phase</span>
+              <strong id="moonPhase">--</strong>
             </div>
-
-
-            <!-- SUNRISE AND SUNSET -->
-
-            <div class="sun-info">
-
-
-                <div>
-
-
-                    <i class="fa-solid fa-sun"></i>
-
-
-                    <span>
-                        Sunrise
-                    </span>
-
-
-                    <strong id="sunrise">
-
-                        --
-
-                    </strong>
-
-
-                </div>
-
-
-                <div>
-
-
-                    <i class="fa-solid fa-moon"></i>
-
-
-                    <span>
-                        Sunset
-                    </span>
-
-
-                    <strong id="sunset">
-
-                        --
-
-                    </strong>
-
-
-                </div>
-
-
+            <div class="insight-item">
+              <span>Moonrise</span>
+              <strong id="moonRise">--</strong>
             </div>
-
-
-        </section>
-
-
-        <!-- MAJOR CITIES -->
-
-        <h2 class="section-title">
-
-            Weather Around Major Cities
-
-        </h2>
-
-
-        <section class="city-grid">
-
-
-            <div class="city-card">
-
-
-                <h3>
-                    Mumbai
-                </h3>
-
-
-                <img
-
-                    id="mumbai-icon"
-
-                    class="city-weather-icon"
-
-                    alt="Mumbai weather icon"
-
-                >
-
-
-                <h2>
-
-
-                    <span id="mumbai">
-
-                        --
-
-                    </span>
-
-                    °C
-
-
-                </h2>
-
-
-                <p>
-
-                    Humidity:
-
-                    <span id="mumbai-h">
-
-                        --
-
-                    </span>
-
-                    %
-
-                </p>
-
-
-                <p>
-
-                    Wind:
-
-                    <span id="mumbai-w">
-
-                        --
-
-                    </span>
-
-                    km/h
-
-                </p>
-
-
+            <div class="insight-item">
+              <span>Moonset</span>
+              <strong id="moonSet">--</strong>
             </div>
-
-
-            <div class="city-card">
-
-
-                <h3>
-                    Delhi
-                </h3>
-
-
-                <img
-
-                    id="delhi-icon"
-
-                    class="city-weather-icon"
-
-                    alt="Delhi weather icon"
-
-                >
-
-
-                <h2>
-
-
-                    <span id="delhi">
-
-                        --
-
-                    </span>
-
-                    °C
-
-
-                </h2>
-
-
-                <p>
-
-                    Humidity:
-
-                    <span id="delhi-h">
-
-                        --
-
-                    </span>
-
-                    %
-
-                </p>
-
-
-                <p>
-
-                    Wind:
-
-                    <span id="delhi-w">
-
-                        --
-
-                    </span>
-
-                    km/h
-
-                </p>
-
-
-            </div>
-
-
-            <div class="city-card">
-
-
-                <h3>
-                    Kolkata
-                </h3>
-
-
-                <img
-
-                    id="kolkata-icon"
-
-                    class="city-weather-icon"
-
-                    alt="Kolkata weather icon"
-
-                >
-
-
-                <h2>
-
-
-                    <span id="kolkata">
-
-                        --
-
-                    </span>
-
-                    °C
-
-
-                </h2>
-
-
-                <p>
-
-                    Humidity:
-
-                    <span id="kolkata-h">
-
-                        --
-
-                    </span>
-
-                    %
-
-                </p>
-
-
-                <p>
-
-                    Wind:
-
-                    <span id="kolkata-w">
-
-                        --
-
-                    </span>
-
-                    km/h
-
-                </p>
-
-
-            </div>
-
-
-            <div class="city-card">
-
-
-                <h3>
-                    Chennai
-                </h3>
-
-
-                <img
-
-                    id="chennai-icon"
-
-                    class="city-weather-icon"
-
-                    alt="Chennai weather icon"
-
-                >
-
-
-                <h2>
-
-
-                    <span id="chennai">
-
-                        --
-
-                    </span>
-
-                    °C
-
-
-                </h2>
-
-
-                <p>
-
-                    Humidity:
-
-                    <span id="chennai-h">
-
-                        --
-
-                    </span>
-
-                    %
-
-                </p>
-
-
-                <p>
-
-                    Wind:
-
-                    <span id="chennai-w">
-
-                        --
-
-                    </span>
-
-                    km/h
-
-                </p>
-
-
-            </div>
-
-
-        </section>
-
-
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-heading">
+            <h3>Alerts</h3>
+          </div>
+          <div id="alertsContainer" class="alerts">No alerts in your area right now.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h3>Weather map</h3>
+          <select id="mapLayer">
+            <option value="rain">Rain</option>
+            <option value="clouds_new">Clouds</option>
+            <option value="temp_new">Temperature</option>
+          </select>
+        </div>
+        <div id="weatherMap"></div>
+      </section>
+
+      <section class="panel favorites-panel">
+        <div class="section-heading">
+          <h3>Favorites & history</h3>
+        </div>
+        <div class="favorites-grid">
+          <div>
+            <h4>Favorite cities</h4>
+            <div id="favoritesList" class="pill-list"></div>
+          </div>
+          <div>
+            <h4>Recent searches</h4>
+            <div id="recentSearches" class="pill-list"></div>
+          </div>
+        </div>
+      </section>
     </main>
+  </div>
 
-
-    <footer>
-
-
-        © 2026 Weatherly Forecast
-
-
-    </footer>
-
-
-    <script src="script.js"></script>
-
-
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
 </body>
-
 </html>
